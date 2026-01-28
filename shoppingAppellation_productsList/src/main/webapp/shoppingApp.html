@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shopping Application</title>
+<style>
+body {
+	font-family: Arial, sans-serif;
+	margin: 40px;
+	background-color: #f9f9f9;
+}
+
+h1 {
+	text-align: center;
+	color: #333;
+}
+
+table {
+	border-collapse: collapse;
+	width: 80%;
+	margin: 20px auto;
+	background-color: #fff;
+}
+
+th, td {
+	border: 1px solid #ccc;
+	padding: 12px;
+	text-align: center;
+}
+
+th {
+	background-color: #eee;
+}
+
+button {
+	padding: 8px 15px;
+	background-color: #4CAF50;
+	color: white;
+	border: none;
+	cursor: pointer;
+}
+
+button:hover {
+	background-color: #45a049;
+}
+</style>
+</head>
+<body>
+	<h1>Shopping Application - Product List</h1>
+
+	<table>
+		<tr>
+			<th>Product ID</th>
+			<th>Product Name</th>
+			<th>Price (₹)</th>
+			<th>Action</th>
+		</tr>
+
+		<!-- Example Product Row -->
+		<tr>
+			<td>201</td>
+			<td>Smartphone</td>
+			<td>15000</td>
+			<td>
+				<form action="${pageContext.request.contextPath}/purchase"
+					method="post">
+
+					<input type="hidden" name="productId" value="201"> <input
+						type="hidden" name="productName" value="Smartphone"> <input
+						type="hidden" name="price" value="15000">
+					<button type="submit">Buy Now</button>
+				</form>
+			</td>
+		</tr>
+
+		<tr>
+			<td>202</td>
+			<td>Laptop</td>
+			<td>45000</td>
+			<td>
+				<form action="purchase" method="post">
+					<input type="hidden" name="productId" value="202"> <input
+						type="hidden" name="productName" value="Laptop"> <input
+						type="hidden" name="price" value="45000">
+					<button type="submit">Buy Now</button>
+				</form>
+			</td>
+		</tr>
+
+		<tr>
+			<td>203</td>
+			<td>Headphones</td>
+			<td>2500</td>
+			<td>
+				<form action="purchase" method="post">
+					<input type="hidden" name="productId" value="203"> <input
+						type="hidden" name="productName" value="Headphones"> <input
+						type="hidden" name="price" value="2500">
+					<button type="submit">Buy Now</button>
+				</form>
+			</td>
+		</tr>
+	</table>
+</body>
+</html>
